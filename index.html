@@ -287,8 +287,27 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
+    }
+
+    .lb-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .lb-label,
+    .actions__label {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #355b75;
+    }
+
+    .actions__label {
+      margin: 12px 0 0;
     }
 
     .lb-tabs {
@@ -342,7 +361,20 @@
     }
 
     .lb-table {
-      min-width: 520px;
+      min-width: 640px;
+    }
+
+    .lb-medals {
+      white-space: nowrap;
+    }
+
+    .lb-medal-count {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-right: 8px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .lb-table th[data-sort] {
@@ -411,6 +443,76 @@
       background: #f7fbff;
     }
 
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .podium__day {
+      border: 1px solid #dfe5eb;
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: #f7fbff;
+    }
+
+    .podium__day > a {
+      font-weight: 800;
+      color: #0b2a42;
+      text-decoration: none;
+    }
+
+    .podium__day ol {
+      list-style: none;
+      margin: 8px 0 0;
+      padding: 0;
+      display: grid;
+      gap: 6px;
+    }
+
+    .podium__place {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .podium__name {
+      min-width: 0;
+    }
+
+    .podium__time {
+      margin-left: auto;
+      color: #355b75;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .medal {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      flex: none;
+      border: 2px solid transparent;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18);
+    }
+
+    .medal--gold {
+      background: #f0c014;
+      border-color: #8a6a00;
+    }
+
+    .medal--silver {
+      background: #d5dde3;
+      border-color: #5d6b76;
+    }
+
+    .medal--bronze {
+      background: #d4844a;
+      border-color: #7a431c;
+    }
+
     .lb-days {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
@@ -427,7 +529,9 @@
     }
 
     .lb-day a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 800;
       color: #0b2a42;
       text-decoration: none;
@@ -788,7 +892,7 @@
            
             <div class="index_titleContainer__i1_6Y">
               <h1>Advent of Code</h1>
-              <strong>2021-2025</strong>
+              <strong id="season-range">2021 onward</strong>
             </div>
           </div>
         </div>
@@ -830,11 +934,16 @@
           <p>Replay Advent of Code sessions, leaderboard walkthroughs, and community recaps anytime.</p>
         </div>
         <div class="recordings__actions">
-          <a class="button button--primary" href="https://www.youtube.com/channel/UCncR7GkMuJxzSfqbJ9o6nEw" target="_blank" rel="noreferrer">Open Wisdom Seekres channel</a>
+          <a class="button button--primary" href="https://www.youtube.com/channel/UCncR7GkMuJxzSfqbJ9o6nEw" target="_blank" rel="noreferrer">Open Wisdom Seekers channel</a>
           <a class="button button--ghost" href="https://www.youtube.com/channel/UCncR7GkMuJxzSfqbJ9o6nEw/playlists" target="_blank" rel="noreferrer">View playlists</a>
         </div>
       </div>
       <div class="recordings__grid">
+        <a class="recording-card" href="https://youtu.be/1cLpeaw0ZM4" target="_blank" rel="noreferrer">
+          <div class="recording-card__meta">YouTube • <span>2026 guide</span></div>
+          <h3>Advent of Code, Network and Cyber Challenge Guide</h3>
+          <p>Watch the 2026 guide for Advent of Code, networking, and the cyber challenge.</p>
+        </a>
         <!-- <a class="recording-card" href="https://youtu.be/yFVD5u9-fJw" target="_blank" rel="noreferrer">
           <div class="recording-card__meta">YouTube • <span>Full session</span></div>
           <h3>A New Avenue for IT Students: Seeker's Code & Cyber Challenge | Wisdom Seekers</h3>
@@ -914,7 +1023,7 @@
       </div>
 
       <p class="jointext">
-        Others Pakistan Citizens can join it using the code<b>1739374-77ea5f22</b> or <b>5206594-1852fc76 </b>
+        People in Pakistan can join one private leaderboard. Use <b>Team Default (Pakistan)</b> code <b>1739374-77ea5f22</b> or <b>Team 2025</b> code <b>5206594-1852fc76</b>. Join only one, so the same score is not counted twice.
       </p>
 
     </div>
@@ -936,9 +1045,9 @@
           <a class="button button--ghost" href="stats.html">View stats page</a>
         </article>
         <article class="link-card">
-          <h3 class="link-card__title">Leaderboard code</h3>
-          <p class="link-card__body">Copy the private code and join the Pakistan community leaderboard instantly.</p>
-          <a class="button button--ghost" href="#leaderboard">Copy code below</a>
+          <h3 class="link-card__title">Leaderboard codes</h3>
+          <p class="link-card__body">Copy one private code and join that Pakistan leaderboard. Do not join both.</p>
+          <a class="button button--ghost" href="#leaderboard">Choose a code</a>
         </article>
         <article class="link-card">
           <h3 class="link-card__title">Community chat</h3>
@@ -973,7 +1082,7 @@
         </p>
         <p>
           Passionate about open source, Saad created advent-readme-stars, a tool used by developers worldwide to showcase
-          their coding achievements on GitHub. Over the last four years, he has focused on growing the competitive
+          their coding achievements on GitHub. Since 2021, he has focused on growing the competitive
           programming landscape in Pakistan, helping hundreds of local developers refine their algorithmic skills.
         </p>
       </div>
@@ -1018,7 +1127,7 @@
             <li>Reserve your competition spot by completing the <a href="registration.html">participant
                 registration form</a>.</li>
             <li>Visit the calendar in December to unlock the daily puzzles.</li>
-            <li>Share your progress with the Pakistan community using our leaderboard code.</li>
+            <li>Share your progress by joining one Pakistan leaderboard with the code for that board.</li>
           </ol>
           <div class="hero__actions" style="padding-left:0;">
             <a class="button button--primary" href="registration.html">Go to registration page</a>
@@ -1026,11 +1135,13 @@
           </div>
         </div>
         <div class="actions__card">
-          <h3>Join the leaderboard</h3>
-          <p>Use the private leaderboard code below to compete with Pakistan's best.</p>
-          <p class="actions__code" id="leaderboard"> 1739374-77ea5f22</p>
-          <p class="actions__code"> 5206594-1852fc76</p>
-          <p class="actions__caption">Enter the code under <strong>Private Leaderboards</strong> after signing in.</p>
+          <h3>Join one leaderboard</h3>
+          <p>Pick one private board. Joining both counts you on each board until you leave one.</p>
+          <p class="actions__label">Team Default (Pakistan)</p>
+          <p class="actions__code" id="leaderboard">1739374-77ea5f22</p>
+          <p class="actions__label">Team 2025</p>
+          <p class="actions__code">5206594-1852fc76</p>
+          <p class="actions__caption">After you sign in, open <strong>Private Leaderboards</strong> and enter one code.</p>
         </div>
       </div>
     </section>
@@ -1038,14 +1149,20 @@
     <section class="leaderboard" id="leaderboard-app" aria-labelledby="leaderboard-title">
       <div class="section__header">
         <h2 id="leaderboard-title">Pakistan Leaderboard</h2>
-        <p>Ranked by most stars, then lowest total time. Time is measured from each puzzle's release to every star earned.</p>
+        <p>Every December the standings refresh for the new season and both private leaderboards. Ranked by most stars, then lowest total time. Time is measured from each puzzle's release to every star earned.</p>
       </div>
 
       <div class="lb-controls">
-        <div class="lb-tabs" id="lb-years" role="group" aria-label="Season"></div>
+        <div class="lb-field">
+          <span class="lb-label" id="lb-year-label">Season</span>
+          <div class="lb-tabs" id="lb-years" role="group" aria-labelledby="lb-year-label"></div>
+        </div>
         <input class="lb-search" id="lb-search" type="search" placeholder="Search participant" aria-label="Search participant" />
       </div>
-      <div class="lb-tabs" id="lb-boards" role="group" aria-label="Leaderboard"></div>
+      <div class="lb-field">
+        <span class="lb-label" id="lb-board-label">Leaderboard</span>
+        <div class="lb-tabs" id="lb-boards" role="group" aria-labelledby="lb-board-label"></div>
+      </div>
       <p class="lb-summary" id="lb-summary" aria-live="polite">Loading leaderboard...</p>
 
       <details class="lb-dupes" id="lb-dupes" hidden>
@@ -1053,6 +1170,8 @@
         <p class="lb-note">These members are on more than one private leaderboard. Remove each one from one board so they are only counted once.</p>
         <ul id="lb-dupes-list"></ul>
       </details>
+
+      <div class="podium" id="lb-podium" aria-label="Daily gold, silver, and bronze"></div>
 
       <div class="lb-layout">
         <div class="table__wrap">
@@ -1062,6 +1181,7 @@
                 <th data-sort="rank">Rank<span class="sort-indicator"></span></th>
                 <th data-sort="name">Name<span class="sort-indicator"></span></th>
                 <th data-sort="stars">Stars<span class="sort-indicator"></span></th>
+                <th data-sort="medals">Medals<span class="sort-indicator"></span></th>
                 <th data-sort="time">Total time<span class="sort-indicator"></span></th>
                 <th>Boards</th>
               </tr>
@@ -1108,6 +1228,14 @@
       const tableBody = document.querySelector("#lb-table tbody");
       const tableHeaders = document.querySelectorAll("#lb-table th[data-sort]");
       const chartContainer = document.getElementById("lb-chart");
+      const podium = document.getElementById("lb-podium");
+      const MEDALS = [
+        { key: "gold", label: "Gold" },
+        { key: "silver", label: "Silver" },
+        { key: "bronze", label: "Bronze" },
+      ];
+      let dayMedals = new Map();
+      let medalTotals = new Map();
       const dupesPanel = document.getElementById("lb-dupes");
       const dupesTitle = document.getElementById("lb-dupes-title");
       const dupesList = document.getElementById("lb-dupes-list");
@@ -1229,11 +1357,17 @@
       const sortRows = (rows) => {
         const { key, direction } = state.sort;
         const sign = direction === "asc" ? 1 : -1;
+        const medalScore = (row) => medalTotals.get(String(row.id)) || { gold: 0, silver: 0, bronze: 0 };
         const compare = {
           rank: (a, b) => a.rank - b.rank,
           time: (a, b) => a.totalSeconds - b.totalSeconds,
           stars: (a, b) => a.stars - b.stars,
           name: (a, b) => a.name.localeCompare(b.name),
+          medals: (a, b) => {
+            const left = medalScore(a);
+            const right = medalScore(b);
+            return left.gold - right.gold || left.silver - right.silver || left.bronze - right.bronze;
+          },
         }[key];
         return [...rows].sort((a, b) => sign * compare(a, b) || a.rank - b.rank);
       };
@@ -1301,20 +1435,59 @@
           <svg viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMinYMin meet" aria-label="Top ten by stars, then time">${bars}</svg>`;
       };
 
+      const renderPodium = (rows) => {
+        const numDays = yearInfo(state.year).num_days;
+        dayMedals = new Map();
+        medalTotals = new Map();
+        const cards = [];
+        for (let day = 1; day <= numDays; day += 1) {
+          const finishers = rows
+            .filter((row) => row.perDay[day] && row.perDay[day]["2"] !== undefined)
+            .sort((a, b) => a.perDay[day]["2"] - b.perDay[day]["2"] || a.name.localeCompare(b.name))
+            .slice(0, 3);
+          if (!finishers.length) continue;
+          const places = finishers.map((row, index) => {
+            const medal = MEDALS[index];
+            dayMedals.set(`${day}:${row.id}`, medal);
+            const totals = medalTotals.get(String(row.id)) || { gold: 0, silver: 0, bronze: 0 };
+            totals[medal.key] += 1;
+            medalTotals.set(String(row.id), totals);
+            return `
+              <li class="podium__place">
+                <span class="medal medal--${medal.key}" title="${medal.label}" role="img" aria-label="${medal.label}"></span>
+                <span class="podium__name">${renderName(row.name)}</span>
+                <span class="podium__time">${formatDuration(row.perDay[day]["2"])}</span>
+              </li>`;
+          }).join("");
+          cards.push(`
+            <article class="podium__day">
+              <a href="https://adventofcode.com/${state.year}/day/${day}" target="_blank" rel="noreferrer">Day ${day}</a>
+              <ol>${places}</ol>
+            </article>`);
+        }
+        podium.innerHTML = cards.length
+          ? cards.join("")
+          : '<p class="lb-note">No one has finished both parts of a day on this board yet.</p>';
+      };
+
       const renderDays = (row) => {
         const numDays = yearInfo(state.year).num_days;
         const cells = [];
         for (let day = 1; day <= numDays; day += 1) {
           const parts = row.perDay[day] || {};
+          const medal = dayMedals.get(`${day}:${row.id}`);
+          const medalHtml = medal
+            ? `<span class="medal medal--${medal.key}" title="${medal.label}" role="img" aria-label="${medal.label}"></span>`
+            : "";
           const part = (key) => (key in parts ? `&#9733; ${formatDuration(parts[key])}` : "&#9734; &ndash;");
           cells.push(`
             <div class="lb-day${parts["1"] === undefined ? " lb-day--empty" : ""}">
-              <a href="https://adventofcode.com/${state.year}/day/${day}" target="_blank" rel="noreferrer">Day ${day}</a>
+              <a href="https://adventofcode.com/${state.year}/day/${day}" target="_blank" rel="noreferrer">${medalHtml} Day ${day}</a>
               <div>${part("1")}</div>
               <div>${part("2")}</div>
             </div>`);
         }
-        return `<tr class="lb-detail"><td colspan="5"><div class="lb-days">${cells.join("")}</div></td></tr>`;
+        return `<tr class="lb-detail"><td colspan="6"><div class="lb-days">${cells.join("")}</div></td></tr>`;
       };
 
       const renderTable = () => {
@@ -1322,7 +1495,7 @@
         const visible = sortRows(currentRows).filter((row) => !query || row.name.toLowerCase().includes(query));
 
         if (!visible.length) {
-          tableBody.innerHTML = `<tr><td colspan="5">${currentRows.length ? "No participant matches your search." : "No stars collected for this season yet."}</td></tr>`;
+          tableBody.innerHTML = `<tr><td colspan="6">${currentRows.length ? "No participant matches your search." : "No stars collected for this season yet."}</td></tr>`;
           return;
         }
 
@@ -1332,11 +1505,18 @@
             const badges = row.boards
               .map((id) => `<span class="lb-badge${row.boards.length > 1 ? " lb-badge--dupe" : ""}">${escapeHtml(boardName(id))}</span>`)
               .join("");
+            const counts = medalTotals.get(String(row.id)) || { gold: 0, silver: 0, bronze: 0 };
+            const won = MEDALS.filter((medal) => counts[medal.key]);
+            const medalText = won.map((medal) => `${counts[medal.key]} ${medal.label.toLowerCase()}`).join(", ");
+            const medalHtml = won.length
+              ? won.map((medal) => `<span class="lb-medal-count"><span class="medal medal--${medal.key}" role="img" aria-label="${medal.label}"></span>${counts[medal.key]}</span>`).join("")
+              : "—";
             return `
               <tr class="lb-row" data-id="${row.id}" tabindex="0" aria-expanded="${expanded}">
                 <td class="lb-rank">${row.rank}</td>
                 <td>${renderName(row.name)}</td>
                 <td>${row.stars}</td>
+                <td class="lb-medals"${medalText ? ` title="${escapeHtml(medalText)}"` : ""}>${medalHtml}</td>
                 <td class="lb-time">${formatDuration(row.totalSeconds)}</td>
                 <td>${badges}</td>
               </tr>${expanded ? renderDays(row) : ""}`;
@@ -1365,6 +1545,7 @@
         summary.textContent = `${state.year}: ${currentRows.length} participants with ${stars} stars ${scope}.`;
 
         renderDuplicates(allRows);
+        renderPodium(currentRows);
         renderTable();
         renderChart(currentRows);
         updateSortIndicators();
@@ -1418,7 +1599,7 @@
           const { sort } = header.dataset;
           state.sort = state.sort.key === sort
             ? { key: sort, direction: state.sort.direction === "asc" ? "desc" : "asc" }
-            : { key: sort, direction: sort === "stars" ? "desc" : "asc" };
+            : { key: sort, direction: sort === "stars" || sort === "medals" ? "desc" : "asc" };
           updateSortIndicators();
           renderTable();
         });
@@ -1440,6 +1621,13 @@
         if (!manifest || !manifest.years.length) {
           summary.textContent = "Unable to load leaderboard data.";
           return;
+        }
+        const seasonYears = manifest.years.map((entry) => Number(entry.year)).sort((a, b) => a - b);
+        const seasonRange = document.getElementById("season-range");
+        if (seasonRange && seasonYears.length) {
+          seasonRange.textContent = seasonYears.length === 1
+            ? String(seasonYears[0])
+            : `${seasonYears[0]}–${seasonYears[seasonYears.length - 1]}`;
         }
         const match = location.hash.match(HASH_PATTERN);
         if (match || !location.hash || location.hash === "#") {

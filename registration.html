@@ -296,10 +296,12 @@
       <div class="hero-card">
         <h3>Event quick facts</h3>
         <ul>
-          <li>Seasons on the leaderboard: 2021-2025</li>
+          <li>Seasons on the leaderboard: <span id="season-range">2021 onward</span></li>
           <li>Daily puzzles unlock at midnight EST during December</li>
-          <li>Leaderboard resets each season—early registration recommended</li>
-          <li>Private leaderboard code: <span class="code-pill">1739374-77ea5f22</span></li>
+          <li>Each season starts fresh. Register before December.</li>
+          <li>Join one board only, so the same score is not counted twice.</li>
+          <li>Team Default (Pakistan): <span class="code-pill">1739374-77ea5f22</span></li>
+          <li>Team 2025: <span class="code-pill">5206594-1852fc76</span></li>
         </ul>
       </div>
     </section>
@@ -313,7 +315,7 @@
           <h3>Before puzzles begin</h3>
           <ol>
             <li>Create an Advent of Code account using GitHub, Google, or Reddit.</li>
-            <li>Join the Pakistan private leaderboard with the code above.</li>
+            <li>Join one Pakistan private leaderboard with one of the codes above.</li>
             <li>Submit this form. It opens a GitHub issue, which is saved to the public registration list.</li>
           </ol>
         </div>
@@ -447,6 +449,17 @@
             <td>${escapeHtml(person.division || "")}</td>
           </tr>`).join("");
       };
+
+      fetch("data/manifest.json", { cache: "no-cache" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((manifest) => {
+          const years = manifest && Array.isArray(manifest.years)
+            ? manifest.years.map((entry) => Number(entry.year)).filter(Boolean).sort((a, b) => a - b)
+            : [];
+          const range = document.getElementById("season-range");
+          if (range && years.length) range.textContent = years.length === 1 ? String(years[0]) : `${years[0]}–${years[years.length - 1]}`;
+        })
+        .catch(() => {});
 
       fetch("data/registrations.json", { cache: "no-cache" })
         .then((response) => (response.ok ? response.json() : []))

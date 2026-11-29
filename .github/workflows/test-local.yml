@@ -1,7 +1,7 @@
 name: Update README ⭐
 on:
   schedule:
-    - cron: "1 11 * 12 *"  # runs only in decempber
+    - cron: "1 11 * 12 *"  # runs every day in December
   workflow_dispatch:
 jobs:
   update-readme:
@@ -10,12 +10,21 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4
+      - name: Seasons to refresh
+        id: years
+        run: |
+          start=2021
+          year=$(date -u +%Y)
+          month=$(date -u +%m)
+          if [ "$month" -lt 12 ]; then year=$((year - 1)); fi
+          list=$(seq "$year" -1 "$start" | paste -sd, -)
+          echo "list=$list" >> "$GITHUB_OUTPUT"
       - uses: ./
         with:
           userId: 1739374
           leaderboardId: 1739374,5206594
           sessionCookie: ${{ secrets.AOC_SESSION }}
-          year: 2025,2024,2023,2022,2021
+          year: ${{ steps.years.outputs.list }}
           readmeLocation : "index.html"
       - uses: stefanzweifel/git-auto-commit-action@v5
         with:
