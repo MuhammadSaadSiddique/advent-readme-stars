@@ -906,6 +906,75 @@
       <a class="button button--whatsapp" href="https://chat.whatsapp.com/IfNbwHvqLDyLtyNHDh0jix" target="_blank" rel="noreferrer">Join WhatsApp</a>
     </nav>
 
+    <section class="leaderboard" id="leaderboard-app" aria-labelledby="leaderboard-title">
+      <div class="section__header">
+        <h2 id="leaderboard-title">Pakistan Leaderboard</h2>
+        <p>Every December the standings refresh for the new season and both private leaderboards. Ranked by most stars, then lowest total time. Time is measured from each puzzle's release to every star earned.</p>
+      </div>
+
+      <div class="lb-controls">
+        <div class="lb-field">
+          <span class="lb-label" id="lb-year-label">Season</span>
+          <div class="lb-tabs" id="lb-years" role="group" aria-labelledby="lb-year-label"></div>
+        </div>
+        <input class="lb-search" id="lb-search" type="search" placeholder="Search participant" aria-label="Search participant" />
+      </div>
+      <div class="lb-field">
+        <span class="lb-label" id="lb-board-label">Leaderboard</span>
+        <div class="lb-tabs" id="lb-boards" role="group" aria-labelledby="lb-board-label"></div>
+      </div>
+      <p class="lb-summary" id="lb-summary" aria-live="polite">Loading leaderboard...</p>
+
+      <details class="lb-dupes" id="lb-dupes" hidden>
+        <summary id="lb-dupes-title"></summary>
+        <p class="lb-note">These members are on more than one private leaderboard. Remove each one from one board so they are only counted once.</p>
+        <ul id="lb-dupes-list"></ul>
+      </details>
+
+      <div class="podium" id="lb-podium" aria-label="Daily gold, silver, and bronze"></div>
+
+      <div class="lb-layout">
+        <div class="table__wrap">
+          <table class="lb-table" id="lb-table">
+            <thead>
+              <tr>
+                <th data-sort="rank">Rank<span class="sort-indicator"></span></th>
+                <th data-sort="name">Name<span class="sort-indicator"></span></th>
+                <th data-sort="stars">Stars<span class="sort-indicator"></span></th>
+                <th data-sort="medals">Medals<span class="sort-indicator"></span></th>
+                <th data-sort="time">Total time<span class="sort-indicator"></span></th>
+                <th>Boards</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="lb-visual">
+          <h3>Top 10</h3>
+          <div class="lb-chart" id="lb-chart"></div>
+          <p class="lb-note">Click a row in the table to see that participant's time for each day.</p>
+        </div>
+      </div>
+
+<!--- advent_readme_stars table --->
+<noscript>
+<div class='section__header'><h2>2025 top 10 by stars, then time</h2></div>
+<div class='table__wrap'><table><thead><tr><th>Rank</th><th>Name</th><th>Stars</th><th>Total time</th></tr></thead><tbody>
+<tr><td>1</td><td>Muhammad Mubashir</td><td>24</td><td>07:42:34</td></tr>
+<tr><td>2</td><td><a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine</a></td><td>24</td><td>08:11:49</td></tr>
+<tr><td>3</td><td>Saqlain Abid</td><td>24</td><td>08:12:45</td></tr>
+<tr><td>4</td><td>Mahammad</td><td>24</td><td>11:01:46</td></tr>
+<tr><td>5</td><td>Husnain Akram</td><td>24</td><td>14:07:03</td></tr>
+<tr><td>6</td><td>areesa ashfaq</td><td>24</td><td>16:01:02</td></tr>
+<tr><td>7</td><td>safwanahmadsaffi</td><td>24</td><td>20:23:45</td></tr>
+<tr><td>8</td><td>Zain Shakoor</td><td>24</td><td>1d 03:45:36</td></tr>
+<tr><td>9</td><td>Ahmad Bilal</td><td>24</td><td>1d 05:44:01</td></tr>
+<tr><td>10</td><td>Aaqib Ali</td><td>24</td><td>1d 05:45:04</td></tr>
+</tbody></table></div>
+</noscript>
+<!--- advent_readme_stars table --->
+    </section>
+
     <section class="events" aria-labelledby="events-title">
       <div class="section__header">
         <h2 id="events-title">Upcoming community sessions</h2>
@@ -1146,74 +1215,6 @@
       </div>
     </section>
 
-    <section class="leaderboard" id="leaderboard-app" aria-labelledby="leaderboard-title">
-      <div class="section__header">
-        <h2 id="leaderboard-title">Pakistan Leaderboard</h2>
-        <p>Every December the standings refresh for the new season and both private leaderboards. Ranked by most stars, then lowest total time. Time is measured from each puzzle's release to every star earned.</p>
-      </div>
-
-      <div class="lb-controls">
-        <div class="lb-field">
-          <span class="lb-label" id="lb-year-label">Season</span>
-          <div class="lb-tabs" id="lb-years" role="group" aria-labelledby="lb-year-label"></div>
-        </div>
-        <input class="lb-search" id="lb-search" type="search" placeholder="Search participant" aria-label="Search participant" />
-      </div>
-      <div class="lb-field">
-        <span class="lb-label" id="lb-board-label">Leaderboard</span>
-        <div class="lb-tabs" id="lb-boards" role="group" aria-labelledby="lb-board-label"></div>
-      </div>
-      <p class="lb-summary" id="lb-summary" aria-live="polite">Loading leaderboard...</p>
-
-      <details class="lb-dupes" id="lb-dupes" hidden>
-        <summary id="lb-dupes-title"></summary>
-        <p class="lb-note">These members are on more than one private leaderboard. Remove each one from one board so they are only counted once.</p>
-        <ul id="lb-dupes-list"></ul>
-      </details>
-
-      <div class="podium" id="lb-podium" aria-label="Daily gold, silver, and bronze"></div>
-
-      <div class="lb-layout">
-        <div class="table__wrap">
-          <table class="lb-table" id="lb-table">
-            <thead>
-              <tr>
-                <th data-sort="rank">Rank<span class="sort-indicator"></span></th>
-                <th data-sort="name">Name<span class="sort-indicator"></span></th>
-                <th data-sort="stars">Stars<span class="sort-indicator"></span></th>
-                <th data-sort="medals">Medals<span class="sort-indicator"></span></th>
-                <th data-sort="time">Total time<span class="sort-indicator"></span></th>
-                <th>Boards</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <div class="lb-visual">
-          <h3>Top 10</h3>
-          <div class="lb-chart" id="lb-chart"></div>
-          <p class="lb-note">Click a row in the table to see that participant's time for each day.</p>
-        </div>
-      </div>
-
-<!--- advent_readme_stars table --->
-<noscript>
-<div class='section__header'><h2>2025 top 10 by stars, then time</h2></div>
-<div class='table__wrap'><table><thead><tr><th>Rank</th><th>Name</th><th>Stars</th><th>Total time</th></tr></thead><tbody>
-<tr><td>1</td><td>Muhammad Mubashir</td><td>24</td><td>07:42:34</td></tr>
-<tr><td>2</td><td><a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine</a></td><td>24</td><td>08:11:49</td></tr>
-<tr><td>3</td><td>Saqlain Abid</td><td>24</td><td>08:12:45</td></tr>
-<tr><td>4</td><td>Mahammad</td><td>24</td><td>11:01:46</td></tr>
-<tr><td>5</td><td>Husnain Akram</td><td>24</td><td>14:07:03</td></tr>
-<tr><td>6</td><td>areesa ashfaq</td><td>24</td><td>16:01:02</td></tr>
-<tr><td>7</td><td>safwanahmadsaffi</td><td>24</td><td>20:23:45</td></tr>
-<tr><td>8</td><td>Zain Shakoor</td><td>24</td><td>1d 03:45:36</td></tr>
-<tr><td>9</td><td>Ahmad Bilal</td><td>24</td><td>1d 05:44:01</td></tr>
-<tr><td>10</td><td>Aaqib Ali</td><td>24</td><td>1d 05:45:04</td></tr>
-</tbody></table></div>
-</noscript>
-<!--- advent_readme_stars table --->
-    </section>
   </div>
   <script>
     (() => {

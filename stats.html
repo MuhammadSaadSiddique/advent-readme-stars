@@ -229,6 +229,11 @@
       color: #0b4a75;
     }
 
+    .time {
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
     .pill {
       display: inline-flex;
       align-items: center;
@@ -276,7 +281,7 @@
       <div>
         <p class="hero__eyebrow">Pakistan Advent of Code</p>
         <h1 class="hero__title">Stats hub and overall high scores</h1>
-        <p class="hero__subtitle">These local high scores cover 2021 through 2024. The leaderboard home updates every December and includes every season and both private boards.</p>
+        <p class="hero__subtitle" id="stats-subtitle">Standings load from the leaderboard files and follow most stars, then lowest total time.</p>
         <div class="hero__actions">
           <a class="button button--primary" href="index.html">Return to leaderboard home</a>
           <a class="button button--ghost" href="registration.html">Register for the event</a>
@@ -284,44 +289,22 @@
       </div>
       <div class="hero__card">
         <p class="pill">
-          <span class="pill__value">4</span>
-          seasons tracked with full day-by-day data
+          <span class="pill__value" id="season-count">…</span>
+          seasons ranked by stars, then time
         </p>
-        <p style="margin: 10px 0 0; line-height: 1.5;">Top performers across the years show consistent excellence,
-          including Ali Zahid Raja, <a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine</a>, and Muhammad Qurban with multiple podium finishes.</p>
+        <p id="stats-blurb" style="margin: 10px 0 0; line-height: 1.5;">Loading top performers...</p>
       </div>
     </section>
 
     <section aria-labelledby="featured-stats">
       <div class="section__header">
         <h2 id="featured-stats">Featured stats</h2>
-        <p>Quick highlights from the Pakistan Advent of Code community.</p>
+        <p>Highlights follow the saved solve times and change when the leaderboard data is refreshed.</p>
       </div>
-      <div class="stats__grid">
+      <div class="stats__grid" id="featured-grid">
         <div class="stat-card">
-          <p class="stat-card__label">Highest single-season score</p>
-          <p class="stat-card__value">9,883</p>
-          <p class="stat-card__meta">Ali Zahid Raja (2021)</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-card__label">All-time score count</p>
-          <p class="stat-card__value">38,839</p>
-          <p class="stat-card__meta">Cumulative points from champions across 2021-2024</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-card__label">Most seasons on the podium</p>
-          <p class="stat-card__value"><a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine</a></p>
-          <p class="stat-card__meta">Top 3 in 2021, 2022, and 2023</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-card__label">Fastest season opener</p>
-          <p class="stat-card__value">Day 1 under 3 minutes</p>
-          <p class="stat-card__meta">Achieved by multiple contenders in 2024</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-card__label">Top 2024 score</p>
-          <p class="stat-card__value">9,406</p>
-          <p class="stat-card__meta">Muhammad Qurban led the 2024 season</p>
+          <p class="stat-card__label">Loading</p>
+          <p class="stat-card__value">…</p>
         </div>
       </div>
     </section>
@@ -329,7 +312,7 @@
     <section aria-labelledby="overall-scores">
       <div class="section__header">
         <h2 id="overall-scores">Overall high scores by season</h2>
-        <p>Local scores and star counts for the top five participants each year.</p>
+        <p>Top five each season, ranked by most stars, then lowest total time.</p>
       </div>
       <div class="table__wrap">
         <table>
@@ -338,135 +321,12 @@
               <th>Season</th>
               <th>Rank</th>
               <th>Participant</th>
-              <th>Local score</th>
               <th>Stars</th>
+              <th>Total time</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td rowspan="5"><span class="tag">2021</span></td>
-              <td>#1</td>
-              <td>Ali Zahid Raja</td>
-              <td>9,883</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#2</td>
-              <td>Yousra Mashkoor</td>
-              <td>9,856</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#3</td>
-              <td><a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine</a></td>
-              <td>9,798</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#4</td>
-              <td>Mahammad</td>
-              <td>9,726</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#5</td>
-              <td>Tanish_Kumar</td>
-              <td>1,938</td>
-              <td>10</td>
-            </tr>
-            <tr>
-              <td rowspan="5"><span class="tag">2022</span></td>
-              <td>#1</td>
-              <td>Ali Zahid Raja</td>
-              <td>9,849</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#2</td>
-              <td><a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine</a></td>
-              <td>9,800</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#3</td>
-              <td>Tanish_Kumar</td>
-              <td>9,535</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#4</td>
-              <td>Muhammad Talha</td>
-              <td>9,519</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#5</td>
-              <td>areesa ashfaq</td>
-              <td>9,511</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td rowspan="5"><span class="tag">2023</span></td>
-              <td>#1</td>
-              <td>Zubair Zafar</td>
-              <td>9,701</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#2</td>
-              <td><a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine</a></td>
-              <td>9,583</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#3</td>
-              <td>areesa ashfaq</td>
-              <td>9,501</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#4</td>
-              <td>Asia Hassan</td>
-              <td>9,471</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#5</td>
-              <td>Tayyab Zain</td>
-              <td>9,458</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td rowspan="5"><span class="tag">2024</span></td>
-              <td>#1</td>
-              <td>Muhammad Qurban</td>
-              <td>9,406</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#2</td>
-              <td>Sana Raza</td>
-              <td>9,344</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#3</td>
-              <td>Fatima Malik</td>
-              <td>9,342</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#4</td>
-              <td>muhammad bilal</td>
-              <td>9,261</td>
-              <td>50</td>
-            </tr>
-            <tr>
-              <td>#5</td>
-              <td>Ahmad Fakhar</td>
-              <td>9,249</td>
-              <td>50</td>
-            </tr>
+          <tbody id="season-rows">
+            <tr><td colspan="5">Loading standings...</td></tr>
           </tbody>
         </table>
       </div>
@@ -474,29 +334,13 @@
 
     <section aria-labelledby="yearly-highscores">
       <div class="section__header">
-        <h2 id="yearly-highscores">Year-by-year high score leaders</h2>
-        <p>Top performer and score snapshot for every tracked season.</p>
+        <h2 id="yearly-highscores">Year-by-year leaders</h2>
+        <p>The fastest person with the most stars in each season.</p>
       </div>
-      <div class="stats__grid">
+      <div class="stats__grid" id="year-leaders">
         <div class="stat-card">
-          <p class="stat-card__label">2021 High Score</p>
-          <p class="stat-card__value">9,883</p>
-          <p class="stat-card__meta">Ali Zahid Raja set the pace with a perfect 50-star run.</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-card__label">2022 High Score</p>
-          <p class="stat-card__value">9,849</p>
-          <p class="stat-card__meta">Ali Zahid Raja repeated with another 50 stars.</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-card__label">2023 High Score</p>
-          <p class="stat-card__value">9,701</p>
-          <p class="stat-card__meta">Zubair Zafar claimed the crown with consistent finishes.</p>
-        </div>
-        <div class="stat-card">
-          <p class="stat-card__label">2024 High Score</p>
-          <p class="stat-card__value">9,406</p>
-          <p class="stat-card__meta">Muhammad Qurban led the 2024 season.</p>
+          <p class="stat-card__label">Loading</p>
+          <p class="stat-card__value">…</p>
         </div>
       </div>
     </section>
@@ -509,13 +353,12 @@
       <div class="hero__card" style="background: linear-gradient(135deg, #0c4a73, #0d1117); color: #f8fbff;">
         <p class="hero__eyebrow" style="color: #a6e6ff;">Achievements</p>
         <h3 style="margin: 8px 0 12px; font-size: 24px;"><a class="person-link" href="https://www.linkedin.com/in/muhammad-saad-siddique/" target="_blank" rel="noreferrer">Support Palestine (Muhammad Saad Siddique)</a></h3>
-        <p style="margin: 0 0 12px; line-height: 1.6;">Global Top 100 in Advent of Code 2024 and podium finishes in Pakistan's
-          community leaderboard for 2021, 2022, and 2023.</p>
+        <p id="spotlight-summary" style="margin: 0 0 12px; line-height: 1.6;">Global Top 100 in Advent of Code 2024. Seasonal ranks load from the leaderboard times.</p>
         <div class="stats__grid" style="margin-top: 10px;">
           <div class="stat-card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: #e8f6ff;">
             <p class="stat-card__label" style="color: #a6e6ff;">Podium streak</p>
-            <p class="stat-card__value" style="color: #ffffff;">3 years</p>
-            <p class="stat-card__meta" style="color: #d1ebff;">Top 3 finishes from 2021-2023</p>
+            <p class="stat-card__value" id="spotlight-podiums" style="color: #ffffff;">…</p>
+            <p class="stat-card__meta" id="spotlight-podium-meta" style="color: #d1ebff;">Top 3 finishes</p>
           </div>
           <div class="stat-card" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); color: #e8f6ff;">
             <p class="stat-card__label" style="color: #a6e6ff;">Global highlight</p>
@@ -534,8 +377,7 @@
       <div class="stats__grid">
         <div class="stat-card">
           <p class="stat-card__label">Compare seasons</p>
-          <p class="stat-card__meta">Use the table above to reference improvements or track year-over-year consistency
-            for returning competitors.</p>
+          <p class="stat-card__meta">Use the table above to compare stars and total solve time from one season to the next.</p>
         </div>
         <div class="stat-card">
           <p class="stat-card__label">Jump to actions</p>
@@ -550,5 +392,198 @@
       </div>
     </section>
   </main>
+  <script>
+    (() => {
+      const DATA_DIR = "data/";
+      const NAME_LINKS = {
+        "support palestine": "https://www.linkedin.com/in/muhammad-saad-siddique/",
+      };
+
+      const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+      })[c]);
+
+      const formatDuration = (totalSeconds) => {
+        const seconds = Math.floor(totalSeconds % 60).toString().padStart(2, "0");
+        const minutes = Math.floor((totalSeconds / 60) % 60).toString().padStart(2, "0");
+        const hours = Math.floor((totalSeconds / 3600) % 24).toString().padStart(2, "0");
+        const days = Math.floor(totalSeconds / 86400);
+        return days > 0 ? `${days}d ${hours}:${minutes}:${seconds}` : `${hours}:${minutes}:${seconds}`;
+      };
+
+      const releaseTs = (year, day) => Date.UTC(Number(year), 11, day, 5, 0, 0) / 1000;
+
+      const fetchJson = async (url) => {
+        try {
+          const response = await fetch(url, { cache: "no-cache" });
+          return response.ok ? response.json() : null;
+        } catch {
+          return null;
+        }
+      };
+
+      const renderName = (name, registrations) => {
+        const safe = escapeHtml(name);
+        const key = name.trim().toLowerCase();
+        const profile = registrations.find((person) => (
+          String(person.aoc || "").trim().toLowerCase() === key
+          || String(person.name || "").trim().toLowerCase() === key
+        ));
+        if (profile) {
+          const href = profile.linkedin || profile.github;
+          return href ? `<a class="person-link" href="${escapeHtml(href)}" target="_blank" rel="noreferrer">${safe}</a>` : safe;
+        }
+        const url = NAME_LINKS[key];
+        return url ? `<a class="person-link" href="${url}" target="_blank" rel="noreferrer">${safe}</a>` : safe;
+      };
+
+      const buildYear = (year, boards) => {
+        const members = new Map();
+        boards.forEach((data) => {
+          Object.values(data?.members || {}).forEach((member) => {
+            if (members.has(member.id)) return;
+            const completion = member.completion_day_level || {};
+            if (!Object.keys(completion).length) return;
+            let totalSeconds = 0;
+            let stars = 0;
+            let day1 = null;
+            Object.entries(completion).forEach(([day, parts]) => {
+              Object.entries(parts).forEach(([part, partInfo]) => {
+                const elapsed = Math.max(0, partInfo.get_star_ts - releaseTs(year, Number(day)));
+                totalSeconds += elapsed;
+                stars += 1;
+                if (day === "1" && part === "2") day1 = elapsed;
+              });
+            });
+            members.set(member.id, {
+              id: member.id,
+              name: member.name || `Anonymous #${member.id}`,
+              stars,
+              totalSeconds,
+              day1,
+            });
+          });
+        });
+        const ranked = [...members.values()].sort((a, b) => b.stars - a.stars || a.totalSeconds - b.totalSeconds || a.name.localeCompare(b.name));
+        ranked.forEach((row, index) => {
+          const previous = ranked[index - 1];
+          const tied = previous && previous.stars === row.stars && previous.totalSeconds === row.totalSeconds;
+          row.rank = tied ? previous.rank : index + 1;
+        });
+        return ranked;
+      };
+
+      const card = (label, value, meta) => `
+        <div class="stat-card">
+          <p class="stat-card__label">${escapeHtml(label)}</p>
+          <p class="stat-card__value">${value}</p>
+          <p class="stat-card__meta">${meta}</p>
+        </div>`;
+
+      const run = async () => {
+        const manifest = await fetchJson(`${DATA_DIR}manifest.json`);
+        const registrations = (await fetchJson(`${DATA_DIR}registrations.json`)) || [];
+        const subtitle = document.getElementById("stats-subtitle");
+        if (!manifest || !manifest.years || !manifest.years.length) {
+          subtitle.textContent = "Unable to load leaderboard data.";
+          return;
+        }
+
+        const seasons = [];
+        for (const info of manifest.years) {
+          const boards = await Promise.all(info.boards.map((id) => fetchJson(`${DATA_DIR}${info.year}-${id}.json`)));
+          const rows = buildYear(info.year, boards.filter(Boolean));
+          if (rows.length) seasons.push({ year: info.year, days: info.num_days, rows });
+        }
+        seasons.sort((a, b) => Number(b.year) - Number(a.year));
+        if (!seasons.length) {
+          subtitle.textContent = "No standings saved yet.";
+          return;
+        }
+
+        const name = (value) => renderName(value, registrations);
+        const oldest = seasons[seasons.length - 1].year;
+        const newest = seasons[0].year;
+        document.getElementById("season-count").textContent = String(seasons.length);
+        subtitle.textContent = `Standings for ${oldest}–${newest} use the saved leaderboard times. Most stars rank first, then the lowest total time. A December refresh updates these numbers.`;
+
+        const people = new Map();
+        const day1 = [];
+        seasons.forEach(({ year, days, rows }) => {
+          rows.forEach((row) => {
+            const person = people.get(row.id) || { id: row.id, name: row.name, stars: 0, podiums: [], wins: [] };
+            person.name = row.name;
+            person.stars += row.stars;
+            if (row.rank <= 3) person.podiums.push(year);
+            if (row.rank === 1) person.wins.push({ year, days, seconds: row.totalSeconds, stars: row.stars });
+            people.set(row.id, person);
+            if (row.day1 !== null) day1.push({ name: row.name, year, seconds: row.day1 });
+          });
+        });
+
+        const byPodiums = [...people.values()].sort((a, b) => b.podiums.length - a.podiums.length || b.stars - a.stars || a.name.localeCompare(b.name));
+        const byStars = [...people.values()].sort((a, b) => b.stars - a.stars || a.name.localeCompare(b.name));
+        const wins = [...people.values()].flatMap((person) => person.wins.map((win) => ({ ...win, name: person.name })));
+        wins.sort((a, b) => a.seconds - b.seconds || a.name.localeCompare(b.name));
+        day1.sort((a, b) => a.seconds - b.seconds || a.name.localeCompare(b.name));
+
+        const latest = seasons[0].rows[0];
+        const fullWins = wins.filter((win) => win.days >= 25);
+        const fastestWin = fullWins[0] || wins[0];
+        const opener = day1[0];
+        const podiumLeader = byPodiums[0];
+        const topStars = byStars.length ? byStars[0].stars : 0;
+        const starLeaders = byStars.filter((person) => person.stars === topStars);
+        const cards = [];
+        if (fastestWin) cards.push(card(fullWins.length ? "Fastest full season" : "Fastest season win", formatDuration(fastestWin.seconds), `${name(fastestWin.name)} led ${fastestWin.year} with ${fastestWin.stars} stars.`));
+        if (starLeaders.length) cards.push(card("Most stars across seasons", String(topStars), starLeaders.map((person) => name(person.name)).join(", ")));
+        if (podiumLeader && podiumLeader.podiums.length) {
+          const years = podiumLeader.podiums.slice().sort();
+          cards.push(card("Most seasons in the top 3", String(years.length), `${name(podiumLeader.name)} in ${years.join(", ")}`));
+        }
+        if (opener) cards.push(card("Fastest day 1", formatDuration(opener.seconds), `${name(opener.name)} finished both parts in ${opener.year}.`));
+        if (latest) cards.push(card(`${seasons[0].year} leader`, formatDuration(latest.totalSeconds), `${name(latest.name)} with ${latest.stars} stars.`));
+        document.getElementById("featured-grid").innerHTML = cards.join("");
+
+        const frequent = byPodiums.filter((person) => person.podiums.length).slice(0, 3).map((person) => name(person.name));
+        document.getElementById("stats-blurb").innerHTML = frequent.length
+          ? `Top 3 finishes use the same time ranking. Frequent podium names include ${frequent.join(", ")}.`
+          : "No top 3 finishes yet.";
+
+        document.getElementById("season-rows").innerHTML = seasons.map(({ year, rows }) => {
+          const top = rows.slice(0, 5);
+          return top.map((row, index) => `
+            <tr>
+              ${index === 0 ? `<td rowspan="${top.length}"><span class="tag">${year}</span></td>` : ""}
+              <td>#${row.rank}</td>
+              <td>${name(row.name)}</td>
+              <td>${row.stars}</td>
+              <td class="time">${formatDuration(row.totalSeconds)}</td>
+            </tr>`).join("");
+        }).join("");
+
+        document.getElementById("year-leaders").innerHTML = seasons.map(({ year, rows }) => {
+          const leader = rows[0];
+          return card(`${year} leader`, formatDuration(leader.totalSeconds), `${name(leader.name)} with ${leader.stars} stars.`);
+        }).join("");
+
+        const support = [...people.values()].find((person) => person.name.trim().toLowerCase() === "support palestine" || person.id === 1739374);
+        if (!support) return;
+        const years = support.podiums.slice().sort();
+        document.getElementById("spotlight-podiums").textContent = `${years.length} ${years.length === 1 ? "year" : "years"}`;
+        document.getElementById("spotlight-podium-meta").textContent = years.length ? `Top 3 in ${years.join(", ")}` : "No top 3 finish in the saved seasons.";
+        const played = seasons
+          .map(({ year, rows }) => ({ year, row: rows.find((row) => row.id === support.id) }))
+          .filter((entry) => entry.row);
+        const current = played[0];
+        const currentText = current
+          ? ` In ${current.year}, rank ${current.row.rank} with ${current.row.stars} stars in ${formatDuration(current.row.totalSeconds)}.`
+          : "";
+        document.getElementById("spotlight-summary").innerHTML = `Global Top 100 in Advent of Code 2024. On these boards, ${name(support.name)} has ${support.stars} stars across ${played.length} seasons.${currentText}`;
+      };
+
+      run();
+    })();
+  </script>
 </body>
 </html>
