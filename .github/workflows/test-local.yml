@@ -1,7 +1,8 @@
 name: Update README ⭐
 on:
   schedule:
-    - cron: "1 11 * 12 *"  # runs every day in December
+    - cron: "1 11 * 12 *"  # runs every day in December 
+    - cron: "1 0 1 1-11 *"    
   workflow_dispatch:
 jobs:
   update-readme:
