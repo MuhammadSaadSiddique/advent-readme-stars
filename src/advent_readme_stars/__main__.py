@@ -10,10 +10,39 @@ import requests
 from advent_readme_stars.advent import most_recent_advent_year
 from advent_readme_stars.constants import README_LOCATION, SESSION_COOKIE, YEAR, ADVENT_URL, TABLE_MARKER
 
-LEADERBOARDS = [
-    {"id": 1739374, "name": "Team Default (Pakistan)"},
-    {"id": 5206594, "name": "Team 2025"},
+DEFAULT_BOARDS = [
+    {"id": 1739374, "name": "Team Default (Pakistan)", "code": "1739374-77ea5f22"},
+    {"id": 5206594, "name": "Team 2025", "code": "5206594-1852fc76"},
 ]
+
+
+def load_board_config() -> dict:
+    """Named boards live in boards.json so the site and the fetcher share one list."""
+    path = os.environ.get("INPUT_BOARDSFILE", "boards.json")
+    if os.path.exists(path):
+        with open(path, "r", encoding="utf-8") as f:
+            raw = json.load(f)
+        entries = raw.get("boards", []) if isinstance(raw, dict) else raw
+        boards = []
+        for entry in entries:
+            name = str(entry.get("name") or "").strip()
+            if not name or entry.get("id") in (None, ""):
+                continue
+            board = {"id": int(entry["id"]), "name": name}
+            code = str(entry.get("code") or "").strip()
+            if code:
+                board["code"] = code
+            boards.append(board)
+        if boards:
+            global_name = "Global"
+            if isinstance(raw, dict) and str(raw.get("globalName") or "").strip():
+                global_name = str(raw["globalName"]).strip()
+            return {"globalName": global_name, "boards": boards}
+    return {"globalName": "Global", "boards": DEFAULT_BOARDS}
+
+
+BOARD_CONFIG = load_board_config()
+LEADERBOARDS = BOARD_CONFIG["boards"]
 
 DATA_DIR = os.environ.get("INPUT_DATADIR", "data")
 
@@ -159,7 +188,11 @@ def generate_data() -> List[str]:
     """Fetch/cache every board for every year, write manifest and duplicates, return the fallback HTML."""
     manifest = {
         "generated_at": int(time.time()),
-        "boards": [{"id": b["id"], "name": b["name"]} for b in LEADERBOARDS],
+        "globalName": BOARD_CONFIG["globalName"],
+        "boards": [
+            {key: board[key] for key in ("id", "name", "code") if key in board}
+            for board in LEADERBOARDS
+        ],
         "years": [],
     }
     duplicates: Dict[str, List[dict]] = {}

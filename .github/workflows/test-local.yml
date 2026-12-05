@@ -23,7 +23,6 @@ jobs:
       - uses: ./
         with:
           userId: 1739374
-          leaderboardId: 1739374,5206594
           sessionCookie: ${{ secrets.AOC_SESSION }}
           year: ${{ steps.years.outputs.list }}
           readmeLocation : "index.html"

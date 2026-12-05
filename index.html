@@ -908,8 +908,8 @@
 
     <section class="leaderboard" id="leaderboard-app" aria-labelledby="leaderboard-title">
       <div class="section__header">
-        <h2 id="leaderboard-title">Pakistan Leaderboard</h2>
-        <p>Every December the standings refresh for the new season and both private leaderboards. Ranked by most stars, then lowest total time. Time is measured from each puzzle's release to every star earned.</p>
+        <h2 id="leaderboard-title" data-global-title>Global Leaderboard</h2>
+        <p>Every December the standings refresh for the new season and every named private leaderboard. Global counts each person once. Ranked by most stars, then lowest total time. Time is measured from each puzzle's release to every star earned.</p>
       </div>
 
       <div class="lb-controls">
@@ -1091,8 +1091,8 @@
             title="free website hit counters" alt="free website hit counters"></a>
       </div>
 
-      <p class="jointext">
-        People in Pakistan can join one private leaderboard. Use <b>Team Default (Pakistan)</b> code <b>1739374-77ea5f22</b> or <b>Team 2025</b> code <b>5206594-1852fc76</b>. Join only one, so the same score is not counted twice.
+      <p class="jointext" data-board-code-sentence>
+        Join one private leaderboard. Use <b>Team Default (Pakistan)</b> code <b>1739374-77ea5f22</b> or <b>Team 2025</b> code <b>5206594-1852fc76</b>. Join only one, so the same score is not counted twice.
       </p>
 
     </div>
@@ -1115,7 +1115,7 @@
         </article>
         <article class="link-card">
           <h3 class="link-card__title">Leaderboard codes</h3>
-          <p class="link-card__body">Copy one private code and join that Pakistan leaderboard. Do not join both.</p>
+          <p class="link-card__body">Copy one private code and join that named leaderboard. Do not join more than one.</p>
           <a class="button button--ghost" href="#leaderboard">Choose a code</a>
         </article>
         <article class="link-card">
@@ -1196,7 +1196,7 @@
             <li>Reserve your competition spot by completing the <a href="registration.html">participant
                 registration form</a>.</li>
             <li>Visit the calendar in December to unlock the daily puzzles.</li>
-            <li>Share your progress by joining one Pakistan leaderboard with the code for that board.</li>
+            <li>Share your progress by joining one private leaderboard. Each board is listed by name with its code.</li>
           </ol>
           <div class="hero__actions" style="padding-left:0;">
             <a class="button button--primary" href="registration.html">Go to registration page</a>
@@ -1205,83 +1205,16 @@
         </div>
         <div class="actions__card">
           <h3>Join one leaderboard</h3>
-          <p>Pick one private board. Joining both counts you on each board until you leave one.</p>
-          <p class="actions__label">Team Default (Pakistan)</p>
-          <p class="actions__code" id="leaderboard">1739374-77ea5f22</p>
-          <p class="actions__label">Team 2025</p>
-          <p class="actions__code">5206594-1852fc76</p>
+          <p>Pick one private board. Joining more than one counts you on each board until you leave the extras.</p>
+          <div data-board-codes>
+            <p class="actions__label">Team Default (Pakistan)</p>
+            <p class="actions__code" id="leaderboard">1739374-77ea5f22</p>
+            <p class="actions__label">Team 2025</p>
+            <p class="actions__code">5206594-1852fc76</p>
+          </div>
           <p class="actions__caption">After you sign in, open <strong>Private Leaderboards</strong> and enter one code.</p>
         </div>
       </div>
-    </section>
-
-    <section class="leaderboard" id="leaderboard-app" aria-labelledby="leaderboard-title">
-      <div class="section__header">
-        <h2 id="leaderboard-title">Pakistan Leaderboard</h2>
-        <p>Every December the standings refresh for the new season and both private leaderboards. Ranked by most stars, then lowest total time. Time is measured from each puzzle's release to every star earned.</p>
-      </div>
-
-      <div class="lb-controls">
-        <div class="lb-field">
-          <span class="lb-label" id="lb-year-label">Season</span>
-          <div class="lb-tabs" id="lb-years" role="group" aria-labelledby="lb-year-label"></div>
-        </div>
-        <input class="lb-search" id="lb-search" type="search" placeholder="Search participant" aria-label="Search participant" />
-      </div>
-      <div class="lb-field">
-        <span class="lb-label" id="lb-board-label">Leaderboard</span>
-        <div class="lb-tabs" id="lb-boards" role="group" aria-labelledby="lb-board-label"></div>
-      </div>
-      <p class="lb-summary" id="lb-summary" aria-live="polite">Loading leaderboard...</p>
-
-      <details class="lb-dupes" id="lb-dupes" hidden>
-        <summary id="lb-dupes-title"></summary>
-        <p class="lb-note">These members are on more than one private leaderboard. Remove each one from one board so they are only counted once.</p>
-        <ul id="lb-dupes-list"></ul>
-      </details>
-
-      <div class="podium" id="lb-podium" aria-label="Daily gold, silver, and bronze"></div>
-
-      <div class="lb-layout">
-        <div class="table__wrap">
-          <table class="lb-table" id="lb-table">
-            <thead>
-              <tr>
-                <th data-sort="rank">Rank<span class="sort-indicator"></span></th>
-                <th data-sort="name">Name<span class="sort-indicator"></span></th>
-                <th data-sort="stars">Stars<span class="sort-indicator"></span></th>
-                <th data-sort="medals">Medals<span class="sort-indicator"></span></th>
-                <th data-sort="time">Total time<span class="sort-indicator"></span></th>
-                <th>Boards</th>
-              </tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <div class="lb-visual">
-          <h3>Top 10</h3>
-          <div class="lb-chart" id="lb-chart"></div>
-          <p class="lb-note">Click a row in the table to see that participant's time for each day.</p>
-        </div>
-      </div>
-
-<!--- advent_readme_stars table --->
-<noscript>
-<div class='section__header'><h2>2026 top 10 by stars, then time</h2></div>
-<div class='table__wrap'><table><thead><tr><th>Rank</th><th>Name</th><th>Stars</th><th>Total time</th></tr></thead><tbody>
-<tr><td>1</td><td>MuhammadSaadSiddique</td><td>8</td><td>00:37:43</td></tr>
-<tr><td>2</td><td>Muhammad Bilal</td><td>8</td><td>00:54:06</td></tr>
-<tr><td>3</td><td>Mujib ur Rahman </td><td>8</td><td>03:01:09</td></tr>
-<tr><td>4</td><td>Ifrah Naeem</td><td>8</td><td>10:44:16</td></tr>
-<tr><td>5</td><td>Taqi Javed</td><td>8</td><td>23:40:24</td></tr>
-<tr><td>6</td><td>Sana Sarwar</td><td>8</td><td>1d 01:21:32</td></tr>
-<tr><td>7</td><td>Aaqib Ali</td><td>8</td><td>1d 14:34:43</td></tr>
-<tr><td>8</td><td>Haris Ellahi</td><td>8</td><td>2d 05:44:11</td></tr>
-<tr><td>9</td><td>Muhammad Haris Ahsan</td><td>8</td><td>2d 06:52:45</td></tr>
-<tr><td>10</td><td>Sumbal-Fatima</td><td>8</td><td>2d 17:16:23</td></tr>
-</tbody></table></div>
-</noscript>
-<!--- advent_readme_stars table --->
     </section>
   </div>
   <script>
@@ -1366,8 +1299,32 @@
       // Puzzles unlock at midnight EST (05:00 UTC); EST has no DST in December.
       const releaseTs = (year, day) => Date.UTC(Number(year), 11, day, 5, 0, 0) / 1000;
 
+      let boardCatalog = [];
+      let globalName = "Global";
+
       const yearInfo = (year) => manifest.years.find((entry) => entry.year === year);
-      const boardName = (id) => (manifest.boards.find((board) => board.id === id) || {}).name || `Board ${id}`;
+      const boardName = (id) => (boardCatalog.find((board) => Number(board.id) === Number(id)) || {}).name || `Board ${id}`;
+      const boardCode = (board) => board.code || String(board.id);
+
+      const renderBoardDirectory = () => {
+        const blocks = boardCatalog.map((board) => `
+          <p class="actions__label">${escapeHtml(board.name)}</p>
+          <p class="actions__code">${escapeHtml(boardCode(board))}</p>`).join("");
+        document.querySelectorAll("[data-board-codes]").forEach((node) => {
+          node.innerHTML = blocks;
+        });
+
+        const sentence = boardCatalog
+          .map((board) => `<b>${escapeHtml(board.name)}</b> code <b>${escapeHtml(boardCode(board))}</b>`)
+          .join(", ");
+        document.querySelectorAll("[data-board-code-sentence]").forEach((node) => {
+          node.innerHTML = `Join one private leaderboard. Use ${sentence}. Join only one, so the same score is not counted twice.`;
+        });
+
+        document.querySelectorAll("[data-global-title]").forEach((node) => {
+          node.textContent = `${globalName} Leaderboard`;
+        });
+      };
 
       const assignRanks = (rows) => {
         const ranked = [...rows].sort((a, b) => b.stars - a.stars || a.totalSeconds - b.totalSeconds || a.name.localeCompare(b.name));
@@ -1447,7 +1404,7 @@
           .join("");
 
         const available = yearInfo(state.year).boards;
-        const boards = [{ id: ALL, name: "All Pakistan (merged)" }, ...manifest.boards];
+        const boards = [{ id: ALL, name: globalName }, ...boardCatalog];
         boardTabs.innerHTML = boards
           .map(({ id, name }) => {
             const disabled = id !== ALL && !available.includes(id);
@@ -1610,7 +1567,7 @@
         currentRows = viewRows(allRows);
 
         const stars = currentRows.reduce((sum, row) => sum + row.stars, 0);
-        const scope = state.board === ALL ? "across all boards, each person counted once" : `on ${boardName(Number(state.board))}`;
+        const scope = state.board === ALL ? `on ${globalName}, each person counted once` : `on ${boardName(Number(state.board))}`;
         summary.textContent = `${state.year}: ${currentRows.length} participants with ${stars} stars ${scope}.`;
 
         renderDuplicates(allRows);
@@ -1680,13 +1637,23 @@
       });
 
       (async () => {
-        [manifest, duplicates, registrations] = await Promise.all([
+        let boardConfig;
+        [manifest, duplicates, registrations, boardConfig] = await Promise.all([
           fetchJson(`${DATA_DIR}manifest.json`),
           fetchJson(`${DATA_DIR}duplicates.json`),
           fetchJson(`${DATA_DIR}registrations.json`),
+          fetchJson("boards.json"),
         ]);
         duplicates = duplicates || {};
         registrations = Array.isArray(registrations) ? registrations : [];
+        if (boardConfig && Array.isArray(boardConfig.boards) && boardConfig.boards.length) {
+          boardCatalog = boardConfig.boards;
+          globalName = String(boardConfig.globalName || "Global");
+        } else if (manifest && Array.isArray(manifest.boards)) {
+          boardCatalog = manifest.boards;
+          globalName = manifest.globalName || "Global";
+        }
+        if (boardCatalog.length) renderBoardDirectory();
         if (!manifest || !manifest.years.length) {
           summary.textContent = "Unable to load leaderboard data.";
           return;

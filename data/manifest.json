@@ -1,13 +1,21 @@
 {
   "generated_at": 1796413098,
+  "globalName": "Global",
   "boards": [
     {
       "id": 1739374,
-      "name": "Team Default (Pakistan)"
+      "name": "Team Default (Pakistan)",
+      "code": "1739374-77ea5f22"
     },
     {
       "id": 5206594,
-      "name": "Team 2025"
+      "name": "Team Extra (Pakistan)",
+      "code": "5206594-1852fc76"
+    },
+    {
+      "id": 2311677,
+      "name": "Andela",
+      "code": "Join Andela"
     }
   ],
   "years": [
